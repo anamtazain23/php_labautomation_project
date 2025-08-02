@@ -1,0 +1,30 @@
+{
+    "sourceFile": "connection.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1752712756267,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1752712766856,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,6 +5,35 @@\n ?>\r\n \r\n \r\n <!-- Form start -->\r\n-                    \r\n+                    <div class=\"col-sm-12 col-xl-6\">\r\n+                        <div class=\"bg-secondary rounded h-100 p-4\">\r\n+                            <h6 class=\"mb-4\">Floating Label</h6>\r\n+                            <div class=\"form-floating mb-3\">\r\n+                                <input type=\"email\" class=\"form-control\" id=\"floatingInput\"\r\n+                                    placeholder=\"name@example.com\">\r\n+                                <label for=\"floatingInput\">Email address</label>\r\n+                            </div>\r\n+                            <div class=\"form-floating mb-3\">\r\n+                                <input type=\"password\" class=\"form-control\" id=\"floatingPassword\"\r\n+                                    placeholder=\"Password\">\r\n+                                <label for=\"floatingPassword\">Password</label>\r\n+                            </div>\r\n+                            <div class=\"form-floating mb-3\">\r\n+                                <select class=\"form-select\" id=\"floatingSelect\"\r\n+                                    aria-label=\"Floating label select example\">\r\n+                                    <option selected>Open this select menu</option>\r\n+                                    <option value=\"1\">One</option>\r\n+                                    <option value=\"2\">Two</option>\r\n+                                    <option value=\"3\">Three</option>\r\n+                                </select>\r\n+                                <label for=\"floatingSelect\">Works with selects</label>\r\n+                            </div>\r\n+                            <div class=\"form-floating\">\r\n+                                <textarea class=\"form-control\" placeholder=\"Leave a comment here\"\r\n+                                    id=\"floatingTextarea\" style=\"height: 150px;\"></textarea>\r\n+                                <label for=\"floatingTextarea\">Comments</label>\r\n+                            </div>\r\n+                        </div>\r\n+                    </div>\r\n                     <!-- Form end -->\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752712932798,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,36 +4,4 @@\n \r\n ?>\r\n \r\n \r\n-<!-- Form start -->\r\n-                    <div class=\"col-sm-12 col-xl-6\">\r\n-                        <div class=\"bg-secondary rounded h-100 p-4\">\r\n-                            <h6 class=\"mb-4\">Floating Label</h6>\r\n-                            <div class=\"form-floating mb-3\">\r\n-                                <input type=\"email\" class=\"form-control\" id=\"floatingInput\"\r\n-                                    placeholder=\"name@example.com\">\r\n-                                <label for=\"floatingInput\">Email address</label>\r\n-                            </div>\r\n-                            <div class=\"form-floating mb-3\">\r\n-                                <input type=\"password\" class=\"form-control\" id=\"floatingPassword\"\r\n-                                    placeholder=\"Password\">\r\n-                                <label for=\"floatingPassword\">Password</label>\r\n-                            </div>\r\n-                            <div class=\"form-floating mb-3\">\r\n-                                <select class=\"form-select\" id=\"floatingSelect\"\r\n-                                    aria-label=\"Floating label select example\">\r\n-                                    <option selected>Open this select menu</option>\r\n-                                    <option value=\"1\">One</option>\r\n-                                    <option value=\"2\">Two</option>\r\n-                                    <option value=\"3\">Three</option>\r\n-                                </select>\r\n-                                <label for=\"floatingSelect\">Works with selects</label>\r\n-                            </div>\r\n-                            <div class=\"form-floating\">\r\n-                                <textarea class=\"form-control\" placeholder=\"Leave a comment here\"\r\n-                                    id=\"floatingTextarea\" style=\"height: 150px;\"></textarea>\r\n-                                <label for=\"floatingTextarea\">Comments</label>\r\n-                            </div>\r\n-                        </div>\r\n-                    </div>\r\n-                    <!-- Form end -->\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713348161,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n <?php\r\n \r\n-$con = mysqli_connect(\"localhost\" , \"root\"  , \"\" , \"lab_db\" );\r\n+$con = mysqli_connect(\"localhost\" , \"root\"  , \"\" , \"lab_auto\" );\r\n \r\n ?>\r\n \r\n \r\n"
+                }
+            ],
+            "date": 1752712756267,
+            "name": "Commit-0",
+            "content": "<?php\r\n\r\n$con = mysqli_connect(\"localhost\" , \"root\"  , \"\" , \"lab_db\" );\r\n\r\n?>\r\n\r\n\r\n<!-- Form start -->\r\n                    \r\n                    <!-- Form end -->"
+        }
+    ]
+}

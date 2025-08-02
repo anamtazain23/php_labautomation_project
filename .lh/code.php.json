@@ -1,0 +1,190 @@
+{
+    "sourceFile": "code.php",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 43,
+            "patches": [
+                {
+                    "date": 1752712826143,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1752712837848,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n     $pass = $_POST['upass'];\r\n     $role = $_POST['role'];\r\n \r\n \r\n-$query= mysqli_query($con, \"SELECT * FROM  WHERE Email = '$email' \");\r\n+$query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n // echo mysqli_num_rows($query);\r\n \r\n     if (mysqli_num_rows($query)> 0){\r\n         echo \"<script>\r\n@@ -21,9 +21,9 @@\n         </script>\";\r\n \r\n     }else{\r\n \r\n-        $query = mysqli_query($con, \"INSERT INTO signup(Name, Email, Password, role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n+        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n         if($query){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n"
+                },
+                {
+                    "date": 1752712843579,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -21,9 +21,9 @@\n         </script>\";\r\n \r\n     }else{\r\n \r\n-        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n+        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n         if($query){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n"
+                },
+                {
+                    "date": 1752712858651,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -26,9 +26,9 @@\n \r\n         if($query){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n-         location.assign('public.php')\r\n+         location.assign('c.php')\r\n          </script>\";\r\n         }\r\n     }\r\n     }\r\n"
+                },
+                {
+                    "date": 1752712872614,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -26,12 +26,14 @@\n \r\n         if($query){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n-         location.assign('c.php')\r\n+         location.assign('signup.php')\r\n          </script>\";\r\n         }\r\n     }\r\n     }\r\n \r\n+    \r\n \r\n+\r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752712972691,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n // echo mysqli_num_rows($query);\r\n \r\n-    if (mysqli_num_rows($query)> 0){\r\n+    if(mysqli_num_rows($query)> 0){\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n@@ -32,8 +32,8 @@\n         }\r\n     }\r\n     }\r\n \r\n-    \r\n \r\n \r\n+\r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713139046,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query)> 0){\r\n+    if(mysqli_num_rows($query) == 0){\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n"
+                },
+                {
+                    "date": 1752713159882,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) == 0){\r\n+    if(mysqli_num_rows($query) == 1)\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n@@ -30,9 +30,9 @@\n          location.assign('signup.php')\r\n          </script>\";\r\n         }\r\n     }\r\n-    }\r\n+    \r\n \r\n \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1752713192079,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n     $role = $_POST['role'];\r\n \r\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n-// echo mysqli_num_rows($query);\r\n+echo mysqli_num_rows($query);\r\n \r\n     if(mysqli_num_rows($query) == 1)\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n"
+                },
+                {
+                    "date": 1752713199386,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,25 +13,25 @@\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) == 1)\r\n-        echo \"<script>\r\n-        alert('Email already Exist!');\r\n-        location.assign('signup.php')\r\n-        </script>\";\r\n+    // if(mysqli_num_rows($query) == 1)\r\n+    //     echo \"<script>\r\n+    //     alert('Email already Exist!');\r\n+    //     location.assign('signup.php')\r\n+    //     </script>\";\r\n \r\n-    }else{\r\n+    // }else{\r\n \r\n-        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n+    //     $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n-        if($query){\r\n-         echo \"<script>\r\n-         alert('Data Inserted Successfully');\r\n-         location.assign('signup.php')\r\n-         </script>\";\r\n-        }\r\n-    }\r\n+    //     if($query){\r\n+    //      echo \"<script>\r\n+    //      alert('Data Inserted Successfully');\r\n+    //      location.assign('signup.php')\r\n+    //      </script>\";\r\n+    //     }\r\n+     }\r\n     \r\n \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1752713227962,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,8 +11,9 @@\n     $role = $_POST['role'];\r\n \r\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n+$\r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n     //     echo \"<script>\r\n"
+                },
+                {
+                    "date": 1752713237431,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n     $role = $_POST['role'];\r\n \r\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n-$\r\n+$data = mysqli_fetch_assoc()\r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n     //     echo \"<script>\r\n"
+                },
+                {
+                    "date": 1752713257168,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n     $role = $_POST['role'];\r\n \r\n \r\n $query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n-$data = mysqli_fetch_assoc()\r\n+\r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n     //     echo \"<script>\r\n"
+                },
+                {
+                    "date": 1752713299312,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,11 +9,10 @@\n     $email = $_POST['uemail'];\r\n     $pass = $_POST['upass'];\r\n     $role = $_POST['role'];\r\n \r\n+ $query = mysqli_query($con, \"SELECT Email FROM registration_form WHERE Email = '$email'\");\r\n \r\n-$query= mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' \");\r\n-\r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n     //     echo \"<script>\r\n"
+                },
+                {
+                    "date": 1752713305407,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,9 @@\n     $email = $_POST['uemail'];\r\n     $pass = $_POST['upass'];\r\n     $role = $_POST['role'];\r\n \r\n- $query = mysqli_query($con, \"SELECT Email FROM registration_form WHERE Email = '$email'\");\r\n+ $query = mysqli_query($con, \"SELECT Email FROM  WHERE Email = '$email'\");\r\n \r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n"
+                },
+                {
+                    "date": 1752713311843,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,9 @@\n     $email = $_POST['uemail'];\r\n     $pass = $_POST['upass'];\r\n     $role = $_POST['role'];\r\n \r\n- $query = mysqli_query($con, \"SELECT Email FROM  WHERE Email = '$email'\");\r\n+ $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n"
+                },
+                {
+                    "date": 1752713363428,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n     $role = $_POST['role'];\r\n \r\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n-echo mysqli_num_rows($query);\r\n+// echo mysqli_num_rows($query);\r\n \r\n     // if(mysqli_num_rows($query) == 1)\r\n     //     echo \"<script>\r\n     //     alert('Email already Exist!');\r\n"
+                },
+                {
+                    "date": 1752713369491,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,9 +28,9 @@\n     //      echo \"<script>\r\n     //      alert('Data Inserted Successfully');\r\n     //      location.assign('signup.php')\r\n     //      </script>\";\r\n-    //     }\r\n+        }\r\n      }\r\n     \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1752713375039,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,23 +13,23 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    // if(mysqli_num_rows($query) == 1)\r\n-    //     echo \"<script>\r\n-    //     alert('Email already Exist!');\r\n-    //     location.assign('signup.php')\r\n-    //     </script>\";\r\n+    if(mysqli_num_rows($query) == 1)\r\n+        echo \"<script>\r\n+        alert('Email already Exist!');\r\n+        location.assign('signup.php')\r\n+        </script>\";\r\n \r\n-    // }else{\r\n+    }else{\r\n \r\n-    //     $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n+        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n-    //     if($query){\r\n-    //      echo \"<script>\r\n-    //      alert('Data Inserted Successfully');\r\n-    //      location.assign('signup.php')\r\n-    //      </script>\";\r\n+        if($query){\r\n+         echo \"<script>\r\n+         alert('Data Inserted Successfully');\r\n+         location.assign('signup.php')\r\n+         </script>\";\r\n         }\r\n      }\r\n     \r\n \r\n"
+                },
+                {
+                    "date": 1752713445266,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) == 1)\r\n+    if(mysqli_num_rows($query) == >0 )\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n@@ -28,9 +28,9 @@\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n          location.assign('signup.php')\r\n          </script>\";\r\n-        }\r\n+        }       \r\n      }\r\n     \r\n \r\n \r\n"
+                },
+                {
+                    "date": 1752713457650,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) == >0 )\r\n+    if(mysqli_num_rows($query)>0 )\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n"
+                },
+                {
+                    "date": 1752713520639,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,17 +13,17 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query)>0 )\r\n+    if(mysqli_num_rows($query) >0 )\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n \r\n     }else{\r\n \r\n-        $query = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n+        $myquery = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n         if($query){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n"
+                },
+                {
+                    "date": 1752713551822,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -23,9 +23,9 @@\n     }else{\r\n \r\n         $myquery = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n-        if($query){\r\n+        if(my$myquery){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n          location.assign('signup.php')\r\n          </script>\";\r\n"
+                },
+                {
+                    "date": 1752713626548,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -23,9 +23,9 @@\n     }else{\r\n \r\n         $myquery = mysqli_query($con, \"INSERT INTO login(Name, Email, Password, Role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n \r\n-        if(my$myquery){\r\n+        if($myquery){\r\n          echo \"<script>\r\n          alert('Data Inserted Successfully');\r\n          location.assign('signup.php')\r\n          </script>\";\r\n@@ -33,7 +33,8 @@\n      }\r\n     \r\n \r\n \r\n+     \r\n \r\n \r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713633803,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) >0 )\r\n+    if(mysqli_num_rows($query) >0 ){}\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n@@ -33,8 +33,8 @@\n      }\r\n     \r\n \r\n \r\n-     \r\n+    }\r\n \r\n \r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713740449,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n  $query = mysqli_query($con, \"SELECT Email FROM login WHERE Email = '$email'\");\r\n \r\n // echo mysqli_num_rows($query);\r\n \r\n-    if(mysqli_num_rows($query) >0 ){}\r\n+    if(mysqli_num_rows($query) >0 ){\r\n         echo \"<script>\r\n         alert('Email already Exist!');\r\n         location.assign('signup.php')\r\n         </script>\";\r\n@@ -31,10 +31,8 @@\n          </script>\";\r\n         }       \r\n      }\r\n     \r\n-\r\n-\r\n     }\r\n \r\n \r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713745863,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -34,5 +34,8 @@\n     \r\n     }\r\n \r\n \r\n+    login\r\n+\r\n+\r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713752994,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -34,8 +34,48 @@\n     \r\n     }\r\n \r\n \r\n-    login\r\n+    // login\r\n \r\n \r\n+    if(isset($_POST['login'])){\r\n+    $email = $_POST['uemail'];\r\n+    $pass = $_POST['upass'];\r\n+\r\n+    $query = mysqli_query($con, \"SELECT * FROM registration_form WHERE Email = '$email' AND Password = '$pass'\");\r\n+\r\n+    if(mysqli_num_rows($query) == 1){\r\n+        $data = mysqli_fetch_assoc($query);\r\n+\r\n+        if($data['Status'] == 'verified'){\r\n+            if($data['Role'] == 'admin'){\r\n+                $_SESSION['admin'] = $data['Name'];\r\n+                echo \"<script>\r\n+                alert('Login Successfully');\r\n+                location.assign('admin_panel/public.php?index');\r\n+                </script>\";\r\n+            } else {\r\n+                $_SESSION['user_id'] = $data['Id'];\r\n+                $_SESSION['user_name'] = $data['Name'];\r\n+                echo \"<script>\r\n+                alert('Login Successfully');\r\n+                location.assign('index.php');\r\n+                </script>\";\r\n+            }\r\n+        } else {\r\n+            echo \"<script>\r\n+            alert('Please verify first');\r\n+            location.assign('login.php');\r\n+            </script>\";\r\n+        }\r\n+    } else {\r\n+        echo \"<script>\r\n+        alert('Email or password is incorrect');\r\n+        location.assign('login.php');\r\n+        </script>\";\r\n+    }\r\n+}\r\n+\r\n+\r\n+\r\n ?>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1752713874332,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -41,9 +41,9 @@\n     if(isset($_POST['login'])){\r\n     $email = $_POST['uemail'];\r\n     $pass = $_POST['upass'];\r\n \r\n-    $query = mysqli_query($con, \"SELECT * FROM registration_form WHERE Email = '$email' AND Password = '$pass'\");\r\n+    $query = mysqli_query($con, \"SELECT * FROM login WHERE Email = '$email' AND Password = '$pass'\");\r\n \r\n     if(mysqli_num_rows($query) == 1){\r\n         $data = mysqli_fetch_assoc($query);\r\n \r\n"
+                },
+                {
+                    "date": 1752713886210,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -46,9 +46,9 @@\n \r\n     if(mysqli_num_rows($query) == 1){\r\n         $data = mysqli_fetch_assoc($query);\r\n \r\n-        if($data['Status'] == 'verified'){\r\n+     \r\n             if($data['Role'] == 'admin'){\r\n                 $_SESSION['admin'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n"
+                },
+                {
+                    "date": 1752713900107,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -53,22 +53,20 @@\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('admin_panel/public.php?index');\r\n                 </script>\";\r\n-            } else {\r\n+            } \r\n+            \r\n+            \r\n+            else {\r\n                 $_SESSION['user_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('index.php');\r\n                 </script>\";\r\n             }\r\n-        } else {\r\n-            echo \"<script>\r\n-            alert('Please verify first');\r\n-            location.assign('login.php');\r\n-            </script>\";\r\n-        }\r\n+       \r\n     } else {\r\n         echo \"<script>\r\n         alert('Email or password is incorrect');\r\n         location.assign('login.php');\r\n"
+                },
+                {
+                    "date": 1752713906838,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -53,8 +53,15 @@\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('admin_panel/public.php?index');\r\n                 </script>\";\r\n+            }elseif{\r\n+                $_SESSION['user_id'] = $data['Id'];\r\n+                $_SESSION['user_name'] = $data['Name'];\r\n+                echo \"<script>\r\n+                alert('Login Successfully');\r\n+                location.assign('index.php');\r\n+                </script>\";\r\n             } \r\n             \r\n             \r\n             else {\r\n"
+                },
+                {
+                    "date": 1752713912037,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -53,9 +53,11 @@\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('admin_panel/public.php?index');\r\n                 </script>\";\r\n-            }elseif{\r\n+            } \r\n+            \r\n+            elseif{\r\n                 $_SESSION['user_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n"
+                },
+                {
+                    "date": 1752713919234,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -55,9 +55,9 @@\n                 location.assign('admin_panel/public.php?index');\r\n                 </script>\";\r\n             } \r\n             \r\n-            elseif{\r\n+            elseif($data){\r\n                 $_SESSION['user_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n"
+                },
+                {
+                    "date": 1752713928038,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -55,9 +55,9 @@\n                 location.assign('admin_panel/public.php?index');\r\n                 </script>\";\r\n             } \r\n             \r\n-            elseif($data){\r\n+            elseif($data['Role'] == 'manager'){\r\n                 $_SESSION['user_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n"
+                },
+                {
+                    "date": 1752713939730,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -56,9 +56,9 @@\n                 </script>\";\r\n             } \r\n             \r\n             elseif($data['Role'] == 'manager'){\r\n-                $_SESSION['user_id'] = $data['Id'];\r\n+                $_SESSION['manager_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('index.php');\r\n"
+                },
+                {
+                    "date": 1752713949684,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -56,10 +56,10 @@\n                 </script>\";\r\n             } \r\n             \r\n             elseif($data['Role'] == 'manager'){\r\n-                $_SESSION['manager_id'] = $data['Id'];\r\n-                $_SESSION['user_name'] = $data['Name'];\r\n+                $_SESSION['manager_id'] = $data['id'];\r\n+                $_SESSION['manager_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('index.php');\r\n                 </script>\";\r\n"
+                },
+                {
+                    "date": 1752713961208,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -66,9 +66,9 @@\n             } \r\n             \r\n             \r\n             else {\r\n-                $_SESSION['user_id'] = $data['Id'];\r\n+                $_SESSION['tester_id'] = $data['Id'];\r\n                 $_SESSION['user_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('index.php');\r\n"
+                },
+                {
+                    "date": 1752713968875,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -66,10 +66,10 @@\n             } \r\n             \r\n             \r\n             else {\r\n-                $_SESSION['tester_id'] = $data['Id'];\r\n-                $_SESSION['user_name'] = $data['Name'];\r\n+                $_SESSION['tester_id'] = $data['id'];\r\n+                $_SESSION['tester_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n                 location.assign('index.php');\r\n                 </script>\";\r\n"
+                },
+                {
+                    "date": 1752714027481,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -60,9 +60,9 @@\n                 $_SESSION['manager_id'] = $data['id'];\r\n                 $_SESSION['manager_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n-                location.assign('index.php');\r\n+                location.assign('');\r\n                 </script>\";\r\n             } \r\n             \r\n             \r\n"
+                },
+                {
+                    "date": 1752714033244,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -60,9 +60,9 @@\n                 $_SESSION['manager_id'] = $data['id'];\r\n                 $_SESSION['manager_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n-                location.assign('');\r\n+                location.assign('prod');\r\n                 </script>\";\r\n             } \r\n             \r\n             \r\n"
+                },
+                {
+                    "date": 1752714040702,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -60,9 +60,9 @@\n                 $_SESSION['manager_id'] = $data['id'];\r\n                 $_SESSION['manager_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n-                location.assign('prod');\r\n+                location.assign('prodpublic.php?');\r\n                 </script>\";\r\n             } \r\n             \r\n             \r\n"
+                },
+                {
+                    "date": 1752714059704,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -60,9 +60,9 @@\n                 $_SESSION['manager_id'] = $data['id'];\r\n                 $_SESSION['manager_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n-                location.assign('prodpublic.php?');\r\n+                location.assign('prodpublic.php?index');\r\n                 </script>\";\r\n             } \r\n             \r\n             \r\n@@ -70,9 +70,9 @@\n                 $_SESSION['tester_id'] = $data['id'];\r\n                 $_SESSION['tester_name'] = $data['Name'];\r\n                 echo \"<script>\r\n                 alert('Login Successfully');\r\n-                location.assign('index.php');\r\n+                location.assign('testpublic.php?index');\r\n                 </script>\";\r\n             }\r\n        \r\n     } else {\r\n"
+                },
+                {
+                    "date": 1752714541415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n <?php\r\n-\r\n+session_\r\n //Connection \r\n include \"connection.php\";\r\n \r\n //Signup Form\r\n"
+                }
+            ],
+            "date": 1752712826143,
+            "name": "Commit-0",
+            "content": "<?php\r\n\r\n//Connection \r\ninclude \"connection.php\";\r\n\r\n//Signup Form\r\nif(isset($_POST['register'])){\r\n    $name = $_POST['uname'];\r\n    $email = $_POST['uemail'];\r\n    $pass = $_POST['upass'];\r\n    $role = $_POST['role'];\r\n\r\n\r\n$query= mysqli_query($con, \"SELECT * FROM  WHERE Email = '$email' \");\r\n// echo mysqli_num_rows($query);\r\n\r\n    if (mysqli_num_rows($query)> 0){\r\n        echo \"<script>\r\n        alert('Email already Exist!');\r\n        location.assign('signup.php')\r\n        </script>\";\r\n\r\n    }else{\r\n\r\n        $query = mysqli_query($con, \"INSERT INTO signup(Name, Email, Password, role) VALUES ('$name', '$email', '$pass', '$role')\");\r\n\r\n        if($query){\r\n         echo \"<script>\r\n         alert('Data Inserted Successfully');\r\n         location.assign('public.php')\r\n         </script>\";\r\n        }\r\n    }\r\n    }\r\n\r\n\r\n?>"
+        }
+    ]
+}
